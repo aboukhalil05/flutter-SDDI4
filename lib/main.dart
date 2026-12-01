@@ -22,12 +22,33 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Thème global créatif
+    const primaryGreen = Color(0xFF00C853);
+    const accentBlue = Color(0xFF2962FF);
+
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'Projet Cours Flutter',
+      title: 'Projet Cours Flutter - Creative',
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF006B3F)),
         useMaterial3: true,
+        fontFamily: 'Roboto', // Ou une autre police si disponible
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: primaryGreen,
+          primary: primaryGreen,
+          secondary: accentBlue,
+          surface: const Color(0xFFF5F7FA),
+        ),
+        appBarTheme: const AppBarTheme(
+          centerTitle: true,
+          elevation: 0,
+          backgroundColor: primaryGreen,
+          foregroundColor: Colors.white,
+          titleTextStyle: TextStyle(
+            fontSize: 20,
+            fontWeight: FontWeight.w800,
+            letterSpacing: 1.0,
+          ),
+        ),
       ),
       initialRoute: '/',
       routes: {
@@ -56,45 +77,31 @@ class MyApp extends StatelessWidget {
   }
 }
 
+// Les menus secondaires peuvent rester dans main.dart ou être extraits.
+// Je leur donne aussi le style créatif.
+
 class MenuImagesCh5 extends StatelessWidget {
   const MenuImagesCh5({super.key});
 
   @override
   Widget build(BuildContext context) {
-    const vertRaja = Color(0xFF006B3F);
+    const primaryGreen = Color(0xFF00C853);
+    const darkText = Color(0xFF1A1A1A);
+    const bgWhite = Color(0xFFF5F7FA);
+
     return Scaffold(
+      backgroundColor: bgWhite,
       appBar: AppBar(
-        title: const Text('Tests Images - Raja CA'),
-        backgroundColor: vertRaja,
-        foregroundColor: Colors.white,
+        title: const Text('Tests Images'),
       ),
       body: ListView(
-        padding: const EdgeInsets.all(16),
+        physics: const BouncingScrollPhysics(),
+        padding: const EdgeInsets.all(20),
         children: [
-          ListTile(
-            leading: const Icon(Icons.folder_special, color: vertRaja),
-            title: const Text('1. Image.asset'),
-            subtitle: const Text('Depuis assets/images/img.png'),
-            onTap: () => Navigator.pushNamed(context, '/img_asset'),
-          ),
-          ListTile(
-            leading: const Icon(Icons.public, color: vertRaja),
-            title: const Text('2. Image.network'),
-            subtitle: const Text('Depuis une URL Internet'),
-            onTap: () => Navigator.pushNamed(context, '/img_network'),
-          ),
-          ListTile(
-            leading: const Icon(Icons.sd_storage, color: vertRaja),
-            title: const Text('3. Image.file'),
-            subtitle: const Text('Depuis le système de fichiers (dart:io)'),
-            onTap: () => Navigator.pushNamed(context, '/img_file'),
-          ),
-          ListTile(
-            leading: const Icon(Icons.memory, color: vertRaja),
-            title: const Text('4. Image.memory'),
-            subtitle: const Text('Depuis un tableau d\'octets Uint8List'),
-            onTap: () => Navigator.pushNamed(context, '/img_memory'),
-          ),
+          _buildCreativeTile(context, '1. Image.asset', 'Depuis assets/images/img.png', Icons.folder_special, primaryGreen, '/img_asset'),
+          _buildCreativeTile(context, '2. Image.network', 'Depuis une URL Internet', Icons.public, primaryGreen, '/img_network'),
+          _buildCreativeTile(context, '3. Image.file', 'Depuis le système de fichiers', Icons.sd_storage, primaryGreen, '/img_file'),
+          _buildCreativeTile(context, '4. Image.memory', 'Depuis un tableau d\'octets', Icons.memory, primaryGreen, '/img_memory'),
         ],
       ),
     );
@@ -106,48 +113,54 @@ class MenuUiDesignCh5 extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const vertRaja = Color(0xFF006B3F);
+    const accentBlue = Color(0xFF2962FF);
+    const bgWhite = Color(0xFFF5F7FA);
+
     return Scaffold(
+      backgroundColor: bgWhite,
       appBar: AppBar(
-        title: const Text('Catalogue UI Design & Layouts'),
-        backgroundColor: vertRaja,
-        foregroundColor: Colors.white,
+        title: const Text('UI Design & Layouts'),
+        backgroundColor: accentBlue,
       ),
       body: ListView(
-        padding: const EdgeInsets.all(16),
+        physics: const BouncingScrollPhysics(),
+        padding: const EdgeInsets.all(20),
         children: [
-          ListTile(
-            leading: const Icon(Icons.text_fields, color: vertRaja),
-            title: const Text('1. Widgets Basiques'),
-            subtitle: const Text('Text (RTL/LTR, TextStyle) & Icon'),
-            onTap: () => Navigator.pushNamed(context, '/ui_basiques'),
-          ),
-          ListTile(
-            leading: const Icon(Icons.android, color: vertRaja),
-            title: const Text('2. Widgets Material (Android)'),
-            subtitle: const Text('TabBar, BottomNav, Dropdown, Radio, Pickers & Dialogs'),
-            onTap: () => Navigator.pushNamed(context, '/ui_material'),
-          ),
-          ListTile(
-            leading: const Icon(Icons.phone_iphone, color: vertRaja),
-            title: const Text('3. Widgets Cupertino (iOS)'),
-            subtitle: const Text('CupertinoButton, Slider, Switch, Alert & ActionSheet'),
-            onTap: () => Navigator.pushNamed(context, '/ui_cupertino'),
-          ),
-          ListTile(
-            leading: const Icon(Icons.crop_square, color: vertRaja),
-            title: const Text('4. Layouts à 1 seul enfant'),
-            subtitle: const Text('Center, Padding, Align & Container'),
-            onTap: () => Navigator.pushNamed(context, '/ui_layouts_simple'),
-          ),
-          ListTile(
-            leading: const Icon(Icons.view_quilt, color: vertRaja),
-            title: const Text('5. Layouts Multi-Enfants & Route Dynamique'),
-            subtitle: const Text('Stack, Row, Expanded, Table, GridView & ListView'),
-            onTap: () => Navigator.pushNamed(context, '/ui_layouts_multi'),
-          ),
+          _buildCreativeTile(context, '1. Widgets Basiques', 'Text & Icon', Icons.text_fields, accentBlue, '/ui_basiques'),
+          _buildCreativeTile(context, '2. Widgets Material', 'Formulaires & Dialogs', Icons.android, accentBlue, '/ui_material'),
+          _buildCreativeTile(context, '3. Widgets Cupertino', 'Style iOS', Icons.phone_iphone, accentBlue, '/ui_cupertino'),
+          _buildCreativeTile(context, '4. Layouts Simples', 'Center, Padding, Container', Icons.crop_square, accentBlue, '/ui_layouts_simple'),
+          _buildCreativeTile(context, '5. Layouts Multi', 'Row, Column, Grid, Stack', Icons.view_quilt, accentBlue, '/ui_layouts_multi'),
         ],
       ),
     );
   }
+}
+
+Widget _buildCreativeTile(BuildContext context, String title, String subtitle, IconData icon, Color color, String route) {
+  return Container(
+    margin: const EdgeInsets.only(bottom: 16),
+    decoration: BoxDecoration(
+      color: Colors.white,
+      borderRadius: BorderRadius.circular(20),
+      boxShadow: [
+        BoxShadow(color: color.withValues(alpha: 0.1), blurRadius: 10, offset: const Offset(0, 4)),
+      ],
+    ),
+    child: ListTile(
+      contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+      leading: Container(
+        padding: const EdgeInsets.all(10),
+        decoration: BoxDecoration(
+          color: color.withValues(alpha: 0.15),
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: Icon(icon, color: color, size: 28),
+      ),
+      title: Text(title, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16, color: Color(0xFF1A1A1A))),
+      subtitle: Text(subtitle, style: const TextStyle(fontWeight: FontWeight.w500)),
+      trailing: Icon(Icons.arrow_forward_ios_rounded, color: color.withValues(alpha: 0.5), size: 20),
+      onTap: () => Navigator.pushNamed(context, route),
+    ),
+  );
 }
