@@ -1,6 +1,8 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
+import '../main.dart';
 
+/// Classe métier du Chapitre 4 (p. 71-73) avec variable static et exceptions
 class Calcul {
   static int nbrOperation = 0;
 
@@ -49,12 +51,6 @@ class _CalculatriceScreenState extends State<CalculatriceScreen> {
   String _messageErreur = '';
   final List<String> _historique = [];
 
-  // Couleurs créatives
-  static const Color primaryGreen = Color(0xFF00C853);
-  static const Color secondaryYellow = Color(0xFFFFD600);
-  static const Color bgWhite = Color(0xFFF5F7FA);
-  static const Color darkText = Color(0xFF1A1A1A);
-
   void _effectuerOperation(String operateur) {
     setState(() {
       _messageErreur = '';
@@ -62,19 +58,28 @@ class _CalculatriceScreenState extends State<CalculatriceScreen> {
       final double? b = double.tryParse(_controllerB.text.replaceAll(',', '.'));
 
       if (a == null || b == null) {
-        _messageErreur = 'Saisie invalide.';
+        _messageErreur = 'Saisissez deux valeurs numériques valides.';
         return;
       }
 
       try {
         num resultat = 0;
         switch (operateur) {
-          case '+': resultat = _calcul.somme(a, b); break;
-          case '-': resultat = _calcul.soustraction(a, b); break;
-          case '×': resultat = _calcul.multiplication(a, b); break;
-          case '÷': resultat = _calcul.division(a, b); break;
-          case '^': resultat = _calcul.puissance(a, b); break;
-          default: throw Exception('Opérateur inconnu');
+          case '+':
+            resultat = _calcul.somme(a, b);
+            break;
+          case '-':
+            resultat = _calcul.soustraction(a, b);
+            break;
+          case '×':
+            resultat = _calcul.multiplication(a, b);
+            break;
+          case '÷':
+            resultat = _calcul.division(a, b);
+            break;
+          case '^':
+            resultat = _calcul.puissance(a, b);
+            break;
         }
 
         _resultatAffiche = resultat is double && resultat % 1 != 0
@@ -98,217 +103,120 @@ class _CalculatriceScreenState extends State<CalculatriceScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: bgWhite,
-      appBar: AppBar(
-        title: const Text(
-          'Calculatrice Créative',
-          style: TextStyle(fontWeight: FontWeight.w800, color: darkText),
-        ),
-        backgroundColor: secondaryYellow,
-        centerTitle: true,
-        elevation: 0,
-        iconTheme: const IconThemeData(color: darkText),
-      ),
-      body: Column(
-        children: [
-          // En-tête / Écran de résultat
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 30),
-            decoration: const BoxDecoration(
-              color: secondaryYellow,
-              borderRadius: BorderRadius.vertical(bottom: Radius.circular(40)),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Align(
-                  alignment: Alignment.centerRight,
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                    decoration: BoxDecoration(
-                      color: Colors.white.withValues(alpha: 0.5),
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                    child: Text(
-                      'Opérations : ${Calcul.nbrOperation}',
-                      style: const TextStyle(color: darkText, fontWeight: FontWeight.bold),
-                    ),
-                  ),
+      appBar: AppBar(title: const Text('Calculatrice Billetterie & Stats')),
+      body: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Container(
+              padding: const EdgeInsets.all(20),
+              decoration: BoxDecoration(
+                gradient: const LinearGradient(
+                  colors: [RajaColors.vertFonce, RajaColors.vertRaja],
                 ),
-                const SizedBox(height: 20),
-                Text(
-                  _resultatAffiche,
-                  textAlign: TextAlign.right,
-                  style: const TextStyle(
-                    color: darkText,
-                    fontSize: 56,
-                    fontWeight: FontWeight.w900,
-                  ),
-                ),
-                if (_messageErreur.isNotEmpty)
-                  Padding(
-                    padding: const EdgeInsets.only(top: 8),
-                    child: Text(
-                      _messageErreur,
-                      textAlign: TextAlign.right,
-                      style: const TextStyle(
-                        color: Colors.redAccent,
-                        fontSize: 14,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                  ),
-              ],
-            ),
-          ),
-
-          Expanded(
-            child: Padding(
-              padding: const EdgeInsets.all(24.0),
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(color: RajaColors.orEtoiles, width: 1.5),
+              ),
               child: Column(
+                crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
-                  // Champs de saisie
-                  Row(
-                    children: [
-                      Expanded(
-                        child: _buildTextField(_controllerA, 'Nombre A'),
-                      ),
-                      const SizedBox(width: 16),
-                      Expanded(
-                        child: _buildTextField(_controllerB, 'Nombre B'),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 24),
-
-                  // Boutons d'opération
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      _buildOpButton('+'),
-                      _buildOpButton('-'),
-                      _buildOpButton('×'),
-                      _buildOpButton('÷'),
-                      _buildOpButton('^'),
-                    ],
-                  ),
-
-                  const SizedBox(height: 30),
-                  const Align(
-                    alignment: Alignment.centerLeft,
-                    child: Text(
-                      'Historique',
-                      style: TextStyle(
-                        fontWeight: FontWeight.w800,
-                        fontSize: 18,
-                        color: darkText,
-                      ),
+                  Text(
+                    'Calcul.nbrOperation (static) : ${Calcul.nbrOperation}',
+                    style: const TextStyle(
+                      color: RajaColors.orEtoiles,
+                      fontSize: 12,
+                      fontWeight: FontWeight.bold,
                     ),
                   ),
-                  const SizedBox(height: 12),
-
-                  // Historique
-                  Expanded(
-                    child: _historique.isEmpty
-                        ? Center(
-                            child: Icon(
-                              Icons.history_toggle_off,
-                              size: 64,
-                              color: primaryGreen.withValues(alpha: 0.2),
-                            ),
-                          )
-                        : ListView.separated(
-                            physics: const BouncingScrollPhysics(),
-                            itemCount: _historique.length,
-                            separatorBuilder: (context, index) => const SizedBox(height: 8),
-                            itemBuilder: (context, index) {
-                              return Container(
-                                padding: const EdgeInsets.all(16),
-                                decoration: BoxDecoration(
-                                  color: Colors.white,
-                                  borderRadius: BorderRadius.circular(16),
-                                  boxShadow: [
-                                    BoxShadow(
-                                      color: Colors.black.withValues(alpha: 0.05),
-                                      blurRadius: 10,
-                                      offset: const Offset(0, 4),
-                                    ),
-                                  ],
-                                ),
-                                child: Row(
-                                  children: [
-                                    const Icon(Icons.check_circle, color: primaryGreen, size: 20),
-                                    const SizedBox(width: 12),
-                                    Text(
-                                      _historique[index],
-                                      style: const TextStyle(
-                                        fontWeight: FontWeight.bold,
-                                        fontSize: 16,
-                                        color: darkText,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              );
-                            },
-                          ),
+                  const SizedBox(height: 8),
+                  Text(
+                    _resultatAffiche,
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 36,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
+                  if (_messageErreur.isNotEmpty)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 6),
+                      child: Text(
+                        _messageErreur,
+                        style: const TextStyle(
+                          color: Colors.amberAccent,
+                          fontSize: 13,
+                        ),
+                      ),
+                    ),
                 ],
               ),
             ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildTextField(TextEditingController controller, String label) {
-    return TextField(
-      controller: controller,
-      keyboardType: const TextInputType.numberWithOptions(decimal: true, signed: true),
-      style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 18, color: darkText),
-      decoration: InputDecoration(
-        labelText: label,
-        labelStyle: TextStyle(color: primaryGreen.withValues(alpha: 0.8), fontWeight: FontWeight.bold),
-        filled: true,
-        fillColor: Colors.white,
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(16),
-          borderSide: BorderSide.none,
-        ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(16),
-          borderSide: const BorderSide(color: primaryGreen, width: 2),
-        ),
-        contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
-      ),
-    );
-  }
-
-  Widget _buildOpButton(String symbole) {
-    return InkWell(
-      onTap: () => _effectuerOperation(symbole),
-      borderRadius: BorderRadius.circular(16),
-      child: Ink(
-        padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          color: primaryGreen,
-          borderRadius: BorderRadius.circular(16),
-          boxShadow: [
-            BoxShadow(
-              color: primaryGreen.withValues(alpha: 0.4),
-              blurRadius: 10,
-              offset: const Offset(0, 4),
+            const SizedBox(height: 16),
+            Row(
+              children: [
+                Expanded(
+                  child: TextField(
+                    controller: _controllerA,
+                    keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                    decoration: const InputDecoration(labelText: 'Valeur A (ex: Prix ticket)'),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: TextField(
+                    controller: _controllerB,
+                    keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                    decoration: const InputDecoration(labelText: 'Valeur B (ex: Quantité)'),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 16),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              children: ['+', '-', '×', '÷', '^']
+                  .map(
+                    (op) => ElevatedButton(
+                  onPressed: () => _effectuerOperation(op),
+                  style: ElevatedButton.styleFrom(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 18,
+                      vertical: 14,
+                    ),
+                  ),
+                  child: Text(
+                    op,
+                    style: const TextStyle(
+                      fontSize: 20,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+              )
+                  .toList(),
+            ),
+            const SizedBox(height: 16),
+            const Text(
+              'Historique des opérations :',
+              style: TextStyle(fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(height: 8),
+            Expanded(
+              child: ListView.builder(
+                itemCount: _historique.length,
+                itemBuilder: (context, index) => Card(
+                  child: ListTile(
+                    leading: const Icon(Icons.history, color: RajaColors.vertRaja),
+                    title: Text(
+                      _historique[index],
+                      style: const TextStyle(fontWeight: FontWeight.w600),
+                    ),
+                  ),
+                ),
+              ),
             ),
           ],
-        ),
-        child: Text(
-          symbole,
-          style: const TextStyle(
-            color: Colors.white,
-            fontSize: 24,
-            fontWeight: FontWeight.bold,
-          ),
         ),
       ),
     );

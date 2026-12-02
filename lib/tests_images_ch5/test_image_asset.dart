@@ -1,217 +1,245 @@
 import 'package:flutter/material.dart';
+import '../main.dart';
 
+/// Image.asset — Derby de Casablanca (Raja vs Wydad)
+/// Deux cartes : titre, image, description.
 class TestImageAsset extends StatelessWidget {
   const TestImageAsset({super.key});
 
-  // Palette créative
-  static const Color primaryGreen = Color(0xFF00C853);
-  static const Color secondaryYellow = Color(0xFFFFD600);
-  static const Color accentBlue = Color(0xFF2962FF);
-  static const Color bgWhite = Color(0xFFF5F7FA);
-  static const Color darkText = Color(0xFF1A1A1A);
+  static const Color _fond = Color(0xFFF4F7F5);
+  static final Color _rougeWydad = Colors.red.shade700;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: bgWhite,
+      backgroundColor: _fond,
       appBar: AppBar(
-        title: const Text(
-          'Image.asset',
-          style: TextStyle(fontWeight: FontWeight.w900),
-        ),
-        backgroundColor: primaryGreen,
+        title: const Text('Image.asset — Derby de Casablanca'),
         foregroundColor: Colors.white,
-        centerTitle: true,
-        elevation: 0,
-        shape: const RoundedRectangleBorder(
-          borderRadius: BorderRadius.vertical(bottom: Radius.circular(24)),
+        flexibleSpace: Container(
+          decoration: const BoxDecoration(
+            gradient: LinearGradient(colors: [RajaColors.vertFonce, RajaColors.vertRaja]),
+          ),
         ),
       ),
-      body: SingleChildScrollView(
-        physics: const BouncingScrollPhysics(),
-        padding: const EdgeInsets.all(24.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            // Carte principale
-            Container(
-              padding: const EdgeInsets.all(30),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(30),
-                boxShadow: [
-                  BoxShadow(
-                    color: primaryGreen.withValues(alpha: 0.15),
-                    blurRadius: 20,
-                    offset: const Offset(0, 10),
-                  ),
-                ],
-                border: Border.all(color: primaryGreen.withValues(alpha: 0.2), width: 2),
-              ),
-              child: Column(
-                children: [
-                  Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                    decoration: BoxDecoration(
-                      color: secondaryYellow.withValues(alpha: 0.2),
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                    child: const Row(
-                      mainAxisSize: MainAxisSize.min,
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Icon(Icons.star_rounded, color: secondaryYellow, size: 24),
-                        Icon(Icons.star_rounded, color: secondaryYellow, size: 30),
-                        Icon(Icons.star_rounded, color: secondaryYellow, size: 24),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(height: 24),
-
-                  // Constructeur Image.asset
-                  Container(
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      boxShadow: [
-                        BoxShadow(
-                          color: primaryGreen.withValues(alpha: 0.2),
-                          blurRadius: 30,
-                          spreadRadius: 5,
-                        ),
-                      ],
-                    ),
-                    child: ClipOval(
-                      child: Image.asset(
-                        'assets/images/img.png',
-                        width: 180,
-                        height: 180,
-                        fit: BoxFit.cover,
-                        errorBuilder: (context, error, stackTrace) {
-                          return Container(
-                            width: 180,
-                            height: 180,
-                            color: Colors.red.withValues(alpha: 0.1),
-                            child: const Column(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                Icon(Icons.broken_image_rounded, size: 60, color: Colors.red),
-                                SizedBox(height: 8),
-                                Text(
-                                  'Image manquante',
-                                  textAlign: TextAlign.center,
-                                  style: TextStyle(color: Colors.red, fontWeight: FontWeight.bold),
-                                ),
-                              ],
-                            ),
-                          );
-                        },
-                      ),
-                    ),
-                  ),
-
-                  const SizedBox(height: 24),
-                  const Text(
-                    'RAJA CASABLANCA',
-                    style: TextStyle(
-                      fontSize: 24,
-                      fontWeight: FontWeight.w900,
-                      color: primaryGreen,
-                      letterSpacing: 1.5,
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-                    decoration: BoxDecoration(
-                      color: bgWhite,
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    child: const Text(
-                      'Dima Raja • 1949',
-                      style: TextStyle(
-                        color: darkText,
-                        fontWeight: FontWeight.w800,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
+      body: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          // ───────── Carte 1 : Lala Wydad ─────────
+          _FadeIn(
+            delai: 0,
+            child: _DerbyCard(
+              etiquette: 'LE CLUB DU PEUPLE',
+              texte: 'Le Raja est le club marocain le plus titré du XXIe siècle '
+                  'et celui qui remporte le plus de victoires dans le Derby '
+                  'de Casablanca face à « Lala Wydad ».',
+              asset: 'assets/images/img.png',
+              titre: 'Lala Wydad',
+              couleurTitre: _rougeWydad,
             ),
+          ),
+          const SizedBox(height: 20),
 
-            const SizedBox(height: 32),
-            Row(
-              children: [
-                const Icon(Icons.aspect_ratio, color: accentBlue),
-                const SizedBox(width: 8),
-                Text(
-                  'Modes BoxFit',
-                  style: TextStyle(
-                    fontWeight: FontWeight.w900,
-                    fontSize: 18,
-                    color: darkText.withValues(alpha: 0.8),
-                  ),
-                ),
-              ],
+          // ───────── Carte 2 : Derby Choha ─────────
+          _FadeIn(
+            delai: 250,
+            child: _DerbyCard(
+              etiquette: 'RECORD HISTORIQUE',
+              texte: 'Le record de la plus large victoire dans l\'histoire du '
+                  'Derby de Casablanca est une victoire du Raja Club Athletic '
+                  'sur le score de 5-1 contre le Wydad AC.',
+              asset: 'assets/images/img_2.png',
+              titre: 'Derby Choha',
+              couleurTitre: RajaColors.vertRaja,
+              pied: const _Scoreboard(),
             ),
-            const SizedBox(height: 16),
-
-            // Démonstration BoxFit
-            Row(
-              children: [
-                Expanded(
-                  child: _buildFitCard('BoxFit.contain', BoxFit.contain),
-                ),
-                const SizedBox(width: 16),
-                Expanded(
-                  child: _buildFitCard('BoxFit.cover', BoxFit.cover),
-                ),
-              ],
+          ),
+          const SizedBox(height: 12),
+          const Center(
+            child: Text(
+              'Dima Raja 💚',
+              style: TextStyle(color: RajaColors.vertRaja, fontWeight: FontWeight.w700),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
+}
 
-  Widget _buildFitCard(String label, BoxFit fitMode) {
+// ───────────────────── Carte générique ─────────────────────
+
+class _DerbyCard extends StatelessWidget {
+  final String etiquette, texte, asset, titre;
+  final Color couleurTitre;
+  final Widget? pied;
+
+  const _DerbyCard({
+    required this.etiquette,
+    required this.texte,
+    required this.asset,
+    required this.titre,
+    required this.couleurTitre,
+    this.pied,
+  });
+
+  @override
+  Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(20),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.05),
-            blurRadius: 10,
-            offset: const Offset(0, 4),
-          ),
+        borderRadius: BorderRadius.circular(22),
+        border: Border.all(color: RajaColors.vertRaja, width: 1.5),
+        boxShadow: const [
+          BoxShadow(color: Colors.black12, blurRadius: 12, offset: Offset(0, 6)),
         ],
       ),
+      clipBehavior: Clip.antiAlias,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          // 1) TITRE
+          Padding(
+            padding: const EdgeInsets.fromLTRB(18, 16, 18, 12),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    const Icon(Icons.star, size: 14, color: RajaColors.orEtoiles),
+                    const SizedBox(width: 6),
+                    Text(
+                      etiquette,
+                      style: const TextStyle(
+                        fontSize: 11,
+                        fontWeight: FontWeight.bold,
+                        letterSpacing: 1.3,
+                        color: RajaColors.orEtoiles,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  titre,
+                  style: TextStyle(
+                    fontSize: 30,
+                    fontWeight: FontWeight.w900,
+                    letterSpacing: 1,
+                    color: couleurTitre,
+                  ),
+                ),
+              ],
+            ),
+          ),
+
+          // 2) IMAGE
+          SizedBox(
+            height: 220,
+            child: Image.asset(
+              asset,
+              fit: BoxFit.cover,
+              errorBuilder: (_, _, _) => Container(
+                color: Colors.grey.shade200,
+                alignment: Alignment.center,
+                padding: const EdgeInsets.all(16),
+                child: Text(
+                  'Vérifiez $asset dans pubspec.yaml',
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(color: Colors.red),
+                ),
+              ),
+            ),
+          ),
+
+          // 3) DESCRIPTION
+          Padding(
+            padding: const EdgeInsets.fromLTRB(18, 14, 18, 18),
+            child: Text(
+              texte,
+              style: const TextStyle(fontSize: 15, height: 1.5, color: RajaColors.vertFonce),
+            ),
+          ),
+          if (pied != null) pied!,
+        ],
+      ),
+    );
+  }
+}
+
+// ───────────────────── Tableau de score 5-1 ─────────────────────
+
+class _Scoreboard extends StatelessWidget {
+  const _Scoreboard();
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 16),
+      color: RajaColors.vertFonce,
       child: Column(
         children: [
-          ClipRRect(
-            borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
-            child: Container(
-              color: primaryGreen.withValues(alpha: 0.05),
-              height: 120,
-              width: double.infinity,
-              child: Image.asset('assets/images/img.png', fit: fitMode),
-            ),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            children: [
+              const _Equipe(nom: 'RAJA', couleur: Colors.white),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 6),
+                decoration: BoxDecoration(
+                  color: RajaColors.orEtoiles,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: const Text(
+                  '5 – 1',
+                  style: TextStyle(fontSize: 28, fontWeight: FontWeight.w900, color: RajaColors.vertFonce),
+                ),
+              ),
+              _Equipe(nom: 'WYDAD', couleur: Colors.red.shade200),
+            ],
           ),
-          Container(
-            padding: const EdgeInsets.symmetric(vertical: 12),
-            width: double.infinity,
-            decoration: BoxDecoration(
-              color: accentBlue.withValues(alpha: 0.1),
-              borderRadius: const BorderRadius.vertical(bottom: Radius.circular(20)),
-            ),
-            child: Text(
-              label,
-              textAlign: TextAlign.center,
-              style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 14, color: accentBlue),
-            ),
+          const SizedBox(height: 8),
+          const Text(
+            'Coupe du Trône 1995-96 • Quart de finale',
+            style: TextStyle(color: Colors.white70, fontSize: 12),
           ),
         ],
       ),
+    );
+  }
+}
+
+class _Equipe extends StatelessWidget {
+  final String nom;
+  final Color couleur;
+  const _Equipe({required this.nom, required this.couleur});
+
+  @override
+  Widget build(BuildContext context) {
+    return Text(
+      nom,
+      style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, letterSpacing: 1.2, color: couleur),
+    );
+  }
+}
+
+// ───────────────────── Animation d'apparition ─────────────────────
+
+class _FadeIn extends StatelessWidget {
+  final int delai; // décalage ajouté à la durée (effet échelonné)
+  final Widget child;
+  const _FadeIn({required this.delai, required this.child});
+
+  @override
+  Widget build(BuildContext context) {
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: 1),
+      duration: Duration(milliseconds: 500 + delai),
+      curve: Curves.easeOutCubic,
+      builder: (context, t, c) => Opacity(
+        opacity: t,
+        child: Transform.translate(offset: Offset(0, 30 * (1 - t)), child: c),
+      ),
+      child: child,
     );
   }
 }

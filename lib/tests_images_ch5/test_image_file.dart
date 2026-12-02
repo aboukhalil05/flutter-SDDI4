@@ -1,7 +1,7 @@
 import 'dart:io';
-import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart' show rootBundle;
+import 'package:image_picker/image_picker.dart';
+import '../main.dart';
 
 class TestImageFile extends StatefulWidget {
   const TestImageFile({super.key});
@@ -11,37 +11,15 @@ class TestImageFile extends StatefulWidget {
 }
 
 class _TestImageFileState extends State<TestImageFile> {
-  static const Color primaryGreen = Color(0xFF00C853);
-  static const Color accentBlue = Color(0xFF2962FF);
-  static const Color bgWhite = Color(0xFFF5F7FA);
-  static const Color darkText = Color(0xFF1A1A1A);
+  File? _imageSelectionnee;
+  final ImagePicker _picker = ImagePicker();
 
-  File? _fichierSysteme;
-  String _statut = 'Prêt à générer un fichier local.';
-
-  Future<void> _creerEtChargerFichierSysteme() async {
-    if (kIsWeb) {
+  /// Importe une image depuis la galerie ou l'appareil photo du mobile/émulateur
+  Future<void> _importerImage(ImageSource source) async {
+    final XFile? fichierChoisi = await _picker.pickImage(source: source);
+    if (fichierChoisi != null) {
       setState(() {
-        _statut = 'Image.file n\'est pas supporté sur Flutter Web (dart:io).';
-      });
-      return;
-    }
-
-    try {
-      final byteData = await rootBundle.load('assets/images/img.png');
-      final bytes = byteData.buffer.asUint8List();
-
-      final dossierTemp = Directory.systemTemp;
-      final fichier = File('${dossierTemp.path}/raja_casablanca_systeme.png');
-      await fichier.writeAsBytes(bytes, flush: true);
-
-      setState(() {
-        _fichierSysteme = fichier;
-        _statut = 'Fichier sauvegardé !\n${fichier.path}';
-      });
-    } catch (e) {
-      setState(() {
-        _statut = 'Erreur d\'accès au fichier : $e';
+        _imageSelectionnee = File(fichierChoisi.path);
       });
     }
   }
@@ -49,136 +27,87 @@ class _TestImageFileState extends State<TestImageFile> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: bgWhite,
-      appBar: AppBar(
-        title: const Text('Image.file', style: TextStyle(fontWeight: FontWeight.w900)),
-        backgroundColor: accentBlue,
-        foregroundColor: Colors.white,
-        centerTitle: true,
-        elevation: 0,
-        shape: const RoundedRectangleBorder(
-          borderRadius: BorderRadius.vertical(bottom: Radius.circular(24)),
-        ),
-      ),
+      appBar: AppBar(title: const Text('Image.file — Galerie Mobile')),
       body: Padding(
-        padding: const EdgeInsets.all(24.0),
+        padding: const EdgeInsets.all(20.0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            // Console status
-            Container(
-              padding: const EdgeInsets.all(20),
-              decoration: BoxDecoration(
-                color: darkText,
-                borderRadius: BorderRadius.circular(20),
-                boxShadow: [
-                  BoxShadow(
-                    color: darkText.withValues(alpha: 0.2),
-                    blurRadius: 15,
-                    offset: const Offset(0, 8),
-                  ),
-                ],
-              ),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const Icon(Icons.terminal_rounded, color: primaryGreen),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Text(
-                      _statut,
-                      style: const TextStyle(
-                        fontSize: 13,
-                        fontFamily: 'monospace',
-                        color: Colors.greenAccent,
-                        height: 1.5,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 30),
-
-            // Zone d'affichage
             Expanded(
               child: Container(
                 decoration: BoxDecoration(
                   color: Colors.white,
-                  borderRadius: BorderRadius.circular(30),
-                  border: Border.all(color: accentBlue.withValues(alpha: 0.2), width: 2),
+                  borderRadius: BorderRadius.circular(18),
+                  border: Border.all(color: RajaColors.vertRaja, width: 2),
                 ),
-                child: Center(
-                  child: _fichierSysteme != null
-                      ? Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Container(
-                              padding: const EdgeInsets.all(12),
-                              decoration: BoxDecoration(
-                                shape: BoxShape.circle,
-                                color: accentBlue.withValues(alpha: 0.1),
-                              ),
-                              child: ClipOval(
-                                child: Image.file(
-                                  _fichierSysteme!,
-                                  width: 160,
-                                  height: 160,
-                                  fit: BoxFit.cover,
-                                ),
-                              ),
-                            ),
-                            const SizedBox(height: 20),
-                            const Text(
-                              'Chargé depuis dart:io',
-                              style: TextStyle(
-                                fontWeight: FontWeight.w900,
-                                color: accentBlue,
-                                fontSize: 18,
-                              ),
-                            ),
-                          ],
-                        )
-                      : Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Container(
-                              padding: const EdgeInsets.all(24),
-                              decoration: BoxDecoration(
-                                color: Colors.grey.shade100,
-                                shape: BoxShape.circle,
-                              ),
-                              child: const Icon(
-                                Icons.snippet_folder_rounded,
-                                size: 80,
-                                color: Colors.grey,
-                              ),
-                            ),
-                            const SizedBox(height: 16),
-                            const Text(
-                              'Dossier système vide',
-                              style: TextStyle(fontWeight: FontWeight.bold, color: Colors.grey),
-                            ),
-                          ],
-                        ),
+                child: _imageSelectionnee != null
+                    ? ClipRRect(
+                  borderRadius: BorderRadius.circular(16),
+                  // Constructeur Image.file (Chapitre 5, p. 95)
+                  child: Image.file(
+                    _imageSelectionnee!,
+                    fit: BoxFit.contain,
+                  ),
+                )
+                    : const Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(
+                      Icons.add_photo_alternate_outlined,
+                      size: 80,
+                      color: RajaColors.vertRaja,
+                    ),
+                    SizedBox(height: 12),
+                    Text(
+                      'Aucune photo importée',
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 16,
+                      ),
+                    ),
+                    SizedBox(height: 6),
+                    Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 24),
+                      child: Text(
+                        'Choisissez une photo du Raja depuis votre galerie '
+                            'ou prenez une photo avec la caméra.',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(color: Colors.black54, fontSize: 13),
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ),
-            const SizedBox(height: 24),
-
-            // Bouton Action
-            ElevatedButton.icon(
-              onPressed: _creerEtChargerFichierSysteme,
-              icon: const Icon(Icons.rocket_launch_rounded),
-              label: const Text('GÉNÉRER & LIRE', style: TextStyle(fontWeight: FontWeight.w900, fontSize: 16)),
-              style: ElevatedButton.styleFrom(
-                backgroundColor: accentBlue,
-                foregroundColor: Colors.white,
-                padding: const EdgeInsets.symmetric(vertical: 20),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-                elevation: 10,
-                shadowColor: accentBlue.withValues(alpha: 0.5),
-              ),
+            const SizedBox(height: 16),
+            Row(
+              children: [
+                Expanded(
+                  child: ElevatedButton.icon(
+                    onPressed: () => _importerImage(ImageSource.gallery),
+                    icon: const Icon(Icons.photo_library),
+                    label: const Text('Galerie'),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: OutlinedButton.icon(
+                    onPressed: () => _importerImage(ImageSource.camera),
+                    icon: const Icon(Icons.camera_alt, color: RajaColors.vertRaja),
+                    label: const Text(
+                      'Caméra',
+                      style: TextStyle(color: RajaColors.vertRaja),
+                    ),
+                    style: OutlinedButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(vertical: 14),
+                      side: const BorderSide(color: RajaColors.vertRaja, width: 1.5),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
             ),
           ],
         ),

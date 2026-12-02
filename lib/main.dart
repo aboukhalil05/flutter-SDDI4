@@ -3,73 +3,96 @@ import 'screens/home_menu.dart';
 import 'screens/exemple_stateless.dart';
 import 'screens/exemple_stateful.dart';
 import 'screens/calculatrice.dart';
+import 'communication_ch6/saisie_supporter.dart';
 import 'tests_images_ch5/test_image_asset.dart';
 import 'tests_images_ch5/test_image_network.dart';
 import 'tests_images_ch5/test_image_file.dart';
 import 'tests_images_ch5/test_image_memory.dart';
+import 'tests_images_ch5/test_video_asset.dart';
 import 'tests_ui_design_ch5/test_widgets_basiques.dart';
 import 'tests_ui_design_ch5/test_widgets_material.dart';
-import 'tests_ui_design_ch5/test_widgets_cupertino.dart';
 import 'tests_ui_design_ch5/test_layouts_simple.dart';
 import 'tests_ui_design_ch5/test_layouts_multi.dart';
 
 void main() {
-  runApp(const MyApp());
+  runApp(const RajaClubApp());
 }
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+/// Palette officielle Raja Club Athletic partagée dans toute l'application
+class RajaColors {
+  static const Color vertRaja = Color(0xFF006B3F);
+  static const Color vertFonce = Color(0xFF004225);
+  static const Color fondClair = Color(0xFFF3F8F5);
+  static const Color orEtoiles = Color(0xFFF5B800);
+}
+
+class RajaClubApp extends StatelessWidget {
+  const RajaClubApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    // Thème global créatif
-    const primaryGreen = Color(0xFF00C853);
-    const accentBlue = Color(0xFF2962FF);
-
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'Projet Cours Flutter - Creative',
+      title: 'Raja Club Athletic - Projet Flutter',
+      // Charte UI/UX globale appliquée à tous les écrans
       theme: ThemeData(
         useMaterial3: true,
-        fontFamily: 'Roboto', // Ou une autre police si disponible
+        scaffoldBackgroundColor: RajaColors.fondClair,
         colorScheme: ColorScheme.fromSeed(
-          seedColor: primaryGreen,
-          primary: primaryGreen,
-          secondary: accentBlue,
-          surface: const Color(0xFFF5F7FA),
+          seedColor: RajaColors.vertRaja,
+          primary: RajaColors.vertRaja,
+          secondary: RajaColors.orEtoiles,
         ),
         appBarTheme: const AppBarTheme(
-          centerTitle: true,
-          elevation: 0,
-          backgroundColor: primaryGreen,
+          backgroundColor: RajaColors.vertRaja,
           foregroundColor: Colors.white,
+          centerTitle: true,
+          elevation: 2,
           titleTextStyle: TextStyle(
-            fontSize: 20,
-            fontWeight: FontWeight.w800,
-            letterSpacing: 1.0,
+            fontSize: 18,
+            fontWeight: FontWeight.bold,
+            color: Colors.white,
+          ),
+        ),
+        elevatedButtonTheme: ElevatedButtonThemeData(
+          style: ElevatedButton.styleFrom(
+            backgroundColor: RajaColors.vertRaja,
+            foregroundColor: Colors.white,
+            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
+            ),
+          ),
+        ),
+        inputDecorationTheme: InputDecorationTheme(
+          filled: true,
+          fillColor: Colors.white,
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(12),
+          ),
+          focusedBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(12),
+            borderSide: const BorderSide(color: RajaColors.vertRaja, width: 2),
           ),
         ),
       ),
+      // Routage Statique (Named Routes - Chapitre 6)
       initialRoute: '/',
       routes: {
-        // Écrans principaux (lib/screens/)
         '/': (context) => const HomeMenu(),
         '/stateless': (context) => const ExempleStateless(),
         '/stateful': (context) => const ExempleStateful(),
         '/calculatrice': (context) => const CalculatriceScreen(),
-
-        // Atelier Images (lib/tests_images_ch5/)
+        '/communication': (context) => const SaisieSupporterScreen(),
         '/images_menu': (context) => const MenuImagesCh5(),
         '/img_asset': (context) => const TestImageAsset(),
         '/img_network': (context) => const TestImageNetwork(),
         '/img_file': (context) => const TestImageFile(),
         '/img_memory': (context) => const TestImageMemory(),
-
-        // Atelier UI Design & Layouts (lib/tests_ui_design_ch5/)
+        '/video_asset': (context) => const TestVideoAsset(),
         '/ui_design_menu': (context) => const MenuUiDesignCh5(),
         '/ui_basiques': (context) => const TestWidgetsBasiques(),
         '/ui_material': (context) => const TestWidgetsMaterial(),
-        '/ui_cupertino': (context) => const TestWidgetsCupertino(),
         '/ui_layouts_simple': (context) => const TestLayoutsSimple(),
         '/ui_layouts_multi': (context) => const TestLayoutsMulti(),
       },
@@ -77,32 +100,74 @@ class MyApp extends StatelessWidget {
   }
 }
 
-// Les menus secondaires peuvent rester dans main.dart ou être extraits.
-// Je leur donne aussi le style créatif.
-
 class MenuImagesCh5 extends StatelessWidget {
   const MenuImagesCh5({super.key});
 
   @override
   Widget build(BuildContext context) {
-    const primaryGreen = Color(0xFF00C853);
-    const darkText = Color(0xFF1A1A1A);
-    const bgWhite = Color(0xFFF5F7FA);
-
     return Scaffold(
-      backgroundColor: bgWhite,
-      appBar: AppBar(
-        title: const Text('Tests Images'),
-      ),
+      appBar: AppBar(title: const Text('Médias & Images - Raja CA')),
       body: ListView(
-        physics: const BouncingScrollPhysics(),
-        padding: const EdgeInsets.all(20),
+        padding: const EdgeInsets.all(16),
         children: [
-          _buildCreativeTile(context, '1. Image.asset', 'Depuis assets/images/img.png', Icons.folder_special, primaryGreen, '/img_asset'),
-          _buildCreativeTile(context, '2. Image.network', 'Depuis une URL Internet', Icons.public, primaryGreen, '/img_network'),
-          _buildCreativeTile(context, '3. Image.file', 'Depuis le système de fichiers', Icons.sd_storage, primaryGreen, '/img_file'),
-          _buildCreativeTile(context, '4. Image.memory', 'Depuis un tableau d\'octets', Icons.memory, primaryGreen, '/img_memory'),
+          _buildItem(
+            context,
+            icon: Icons.shield,
+            title: '1. Image.asset — Écusson du Club',
+            subtitle: 'Chargement depuis assets/images/img.png',
+            route: '/img_asset',
+          ),
+          _buildItem(
+            context,
+            icon: Icons.stadium,
+            title: '2. Image.network — Curva Sud Magana',
+            subtitle: 'Chargement direct depuis le réseau Internet',
+            route: '/img_network',
+          ),
+          _buildItem(
+            context,
+            icon: Icons.photo_library,
+            title: '3. Image.file — Galerie Mobile / Émulateur',
+            subtitle: 'Importer une photo depuis le stockage de l\'appareil',
+            route: '/img_file',
+          ),
+          _buildItem(
+            context,
+            icon: Icons.memory,
+            title: '4. Image.memory — Mémoire RAM (Uint8List)',
+            subtitle: 'Décodage d\'octets bruts en mémoire vive',
+            route: '/img_memory',
+          ),
+          _buildItem(
+            context,
+            icon: Icons.video_library,
+            title: '5. Vidéo (video_player)',
+            subtitle: 'Lecture d\'une vidéo depuis les assets',
+            route: '/video_asset',
+          ),
         ],
+      ),
+    );
+  }
+
+  Widget _buildItem(
+      BuildContext context, {
+        required IconData icon,
+        required String title,
+        required String subtitle,
+        required String route,
+      }) {
+    return Card(
+      margin: const EdgeInsets.only(bottom: 12),
+      child: ListTile(
+        leading: CircleAvatar(
+          backgroundColor: const Color(0x1F006B3F),
+          child: Icon(icon, color: RajaColors.vertRaja),
+        ),
+        title: Text(title, style: const TextStyle(fontWeight: FontWeight.bold)),
+        subtitle: Text(subtitle),
+        trailing: const Icon(Icons.arrow_forward_ios, size: 16),
+        onTap: () => Navigator.pushNamed(context, route),
       ),
     );
   }
@@ -113,54 +178,63 @@ class MenuUiDesignCh5 extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const accentBlue = Color(0xFF2962FF);
-    const bgWhite = Color(0xFFF5F7FA);
-
     return Scaffold(
-      backgroundColor: bgWhite,
-      appBar: AppBar(
-        title: const Text('UI Design & Layouts'),
-        backgroundColor: accentBlue,
-      ),
+      appBar: AppBar(title: const Text('UI Design & Layouts (Android)')),
       body: ListView(
-        physics: const BouncingScrollPhysics(),
-        padding: const EdgeInsets.all(20),
+        padding: const EdgeInsets.all(16),
         children: [
-          _buildCreativeTile(context, '1. Widgets Basiques', 'Text & Icon', Icons.text_fields, accentBlue, '/ui_basiques'),
-          _buildCreativeTile(context, '2. Widgets Material', 'Formulaires & Dialogs', Icons.android, accentBlue, '/ui_material'),
-          _buildCreativeTile(context, '3. Widgets Cupertino', 'Style iOS', Icons.phone_iphone, accentBlue, '/ui_cupertino'),
-          _buildCreativeTile(context, '4. Layouts Simples', 'Center, Padding, Container', Icons.crop_square, accentBlue, '/ui_layouts_simple'),
-          _buildCreativeTile(context, '5. Layouts Multi', 'Row, Column, Grid, Stack', Icons.view_quilt, accentBlue, '/ui_layouts_multi'),
+          _buildItem(
+            context,
+            icon: Icons.text_fields,
+            title: '1. Widgets Basiques',
+            subtitle: 'Text (Arabe RTL / Français LTR) & Icon',
+            route: '/ui_basiques',
+          ),
+          _buildItem(
+            context,
+            icon: Icons.android,
+            title: '2. Widgets Material (Android)',
+            subtitle: 'TabBar, BottomNav, Dropdown, Radio, Pickers & Dialogs',
+            route: '/ui_material',
+          ),
+          _buildItem(
+            context,
+            icon: Icons.crop_square,
+            title: '3. Layouts à 1 seul enfant',
+            subtitle: 'Center, Padding, Align & Container',
+            route: '/ui_layouts_simple',
+          ),
+          _buildItem(
+            context,
+            icon: Icons.view_quilt,
+            title: '4. Layouts Multi-Enfants',
+            subtitle: 'Stack, Row, Expanded, Table, GridView & ListView',
+            route: '/ui_layouts_multi',
+          ),
         ],
       ),
     );
   }
-}
 
-Widget _buildCreativeTile(BuildContext context, String title, String subtitle, IconData icon, Color color, String route) {
-  return Container(
-    margin: const EdgeInsets.only(bottom: 16),
-    decoration: BoxDecoration(
-      color: Colors.white,
-      borderRadius: BorderRadius.circular(20),
-      boxShadow: [
-        BoxShadow(color: color.withValues(alpha: 0.1), blurRadius: 10, offset: const Offset(0, 4)),
-      ],
-    ),
-    child: ListTile(
-      contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
-      leading: Container(
-        padding: const EdgeInsets.all(10),
-        decoration: BoxDecoration(
-          color: color.withValues(alpha: 0.15),
-          borderRadius: BorderRadius.circular(12),
+  Widget _buildItem(
+      BuildContext context, {
+        required IconData icon,
+        required String title,
+        required String subtitle,
+        required String route,
+      }) {
+    return Card(
+      margin: const EdgeInsets.only(bottom: 12),
+      child: ListTile(
+        leading: CircleAvatar(
+          backgroundColor: const Color(0x1F006B3F),
+          child: Icon(icon, color: RajaColors.vertRaja),
         ),
-        child: Icon(icon, color: color, size: 28),
+        title: Text(title, style: const TextStyle(fontWeight: FontWeight.bold)),
+        subtitle: Text(subtitle),
+        trailing: const Icon(Icons.arrow_forward_ios, size: 16),
+        onTap: () => Navigator.pushNamed(context, route),
       ),
-      title: Text(title, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16, color: Color(0xFF1A1A1A))),
-      subtitle: Text(subtitle, style: const TextStyle(fontWeight: FontWeight.w500)),
-      trailing: Icon(Icons.arrow_forward_ios_rounded, color: color.withValues(alpha: 0.5), size: 20),
-      onTap: () => Navigator.pushNamed(context, route),
-    ),
-  );
+    );
+  }
 }
