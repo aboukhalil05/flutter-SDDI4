@@ -61,7 +61,7 @@ class AffichageCarteRajaScreen extends StatelessWidget {
                               child: Padding(
                                 padding: const EdgeInsets.all(4.0),
                                 child: Image.asset(
-                                  'assets/images/img.png',
+                                  'assets/images/img_1.png',
                                   errorBuilder: (_, _, _) => const Icon(
                                     Icons.shield,
                                     color: RajaColors.vertRaja,
